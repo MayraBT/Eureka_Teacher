@@ -8,6 +8,8 @@ The teacher and campus version of the coordinators' Eureka TEKS chart (`MayraBT/
 
 **Independent of the IPC:** lesson TEKS come only from the Teacher Editions (each module's Overview of Module Topics and Lesson Objectives, and the Supplement Overview). No IPC pacing, calendars, dates or Dallas ISD STAAR results. Built with `TE_ONLY=1 DOTS=1 python3 build_data.py && TE_ONLY=1 python3 assemble.py`, then `teacherize.py out/index_te.html index.html eureka` and `te_teacher.py index.html --dots`.
 
+**Course lock:** Every view stays on the course chosen in the dropdown: run `python3 build/course_lock.py index.html` after any rebuild (safe to run twice). Teaching moves lists only the course's standards with a plain Builds on / Leads to line; Vertical alignment and Performance across grade bands show other codes as labels, not links.
+
 Teaching moves are suggestions, not a complete list, and not a checklist for evaluating teacher instruction or performance.
 
 ## Updating
