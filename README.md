@@ -30,3 +30,5 @@ Bridge: run `python3 build/bridge.py index.html eureka teacher` last. Codes from
 Item cards: `python3 build/item_taught.py index.html` (after `perf_focus.py`, before `bridge.py`) adds a "Where … is taught" line under each item in Items across grade bands.
 
 Teacher tools link only to teacher tools (bridge.py uses the Carnegie_Teacher URL); never add a link to a coordinator tool here.
+
+**Just lessons:** the teacher tool never refers to IPCs, scope and sequence, YAGs or pacing. Run `python3 build/teacher_clean.py index.html eureka` as the last step of every rebuild; it removes the leftover wording (see the script's notes).
