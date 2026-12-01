@@ -26,3 +26,5 @@ Then test (`build/test_teacher.js`, with a local server on port 8770 serving the
 Sources: lead4ward IQ Tool (released STAAR items and Texas percents), lead4ward TEKS Scaffold and Academic Vocabulary, 19 TAC §111 (TEKS), Eureka Math TEKS Edition Teacher Editions (lessons and lesson TEKS). Lesson PDFs: Math Department (All) › Eureka individual lesson files › Grade › Module.
 
 Bridge: run `python3 build/bridge.py index.html eureka teacher` last. Codes from the other tool's grades in Vertical alignment and Teaching moves get an "Carnegie ↗" link that opens the standard in the other tool (new tab, same audience).
+
+Item cards: `python3 build/item_taught.py index.html` (after `perf_focus.py`, before `bridge.py`) adds a "Where … is taught" line under each item in Items across grade bands.
