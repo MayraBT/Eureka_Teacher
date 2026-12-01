@@ -10,6 +10,8 @@ The teacher and campus version of the coordinators' Eureka TEKS chart (`MayraBT/
 
 **Course lock:** Every view stays on the course chosen in the dropdown: run `python3 build/course_lock.py index.html` after any rebuild (safe to run twice). Teaching moves lists only the course's standards with a plain Builds on / Leads to line; Vertical alignment and Performance across grade bands show other codes as labels, not links.
 
+**STAAR performance focus:** STAAR performance with a TEKS selected shows only that TEKS, then Vertical performance with a Taught in line (lessons by course) under each related standard: run `python3 build/perf_focus.py index.html` after `course_lock.py`.
+
 Teaching moves are suggestions, not a complete list, and not a checklist for evaluating teacher instruction or performance.
 
 ## Updating
