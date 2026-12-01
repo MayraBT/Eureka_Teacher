@@ -28,3 +28,5 @@ Sources: lead4ward IQ Tool (released STAAR items and Texas percents), lead4ward 
 Bridge: run `python3 build/bridge.py index.html eureka teacher` last. Codes from the other tool's grades in Vertical alignment and Teaching moves get an "Carnegie ↗" link that opens the standard in the other tool (new tab, same audience).
 
 Item cards: `python3 build/item_taught.py index.html` (after `perf_focus.py`, before `bridge.py`) adds a "Where … is taught" line under each item in Items across grade bands.
+
+Teacher tools link only to teacher tools (bridge.py uses the Carnegie_Teacher URL); never add a link to a coordinator tool here.
