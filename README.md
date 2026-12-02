@@ -36,3 +36,5 @@ Teacher tools link only to teacher tools (bridge.py uses the Carnegie_Teacher UR
 **Never a 'no lesson' note:** `python3 build/teacher_neutral.py index.html eureka` (after teacher_clean.py). When no lesson in the grade has a standard, Where it is taught shows where it is taught in other grades and related lessons instead.
 
 **Spanish sentence stems:** `python3 build/es/eureka_es.py index.html` adds the Spanish version under each student sentence stem in Teaching moves (`build/es/stems_es.json`, 1,079 stems). Eureka only.
+
+**Across grades (By standard):** `python3 build/ladder.py index.html eureka` (after course_lock.py, before bridge.py) replaces Vertical alignment and the Across grades/courses table with one ladder: each grade's related standards and the lessons that teach them, with Teacher/TIG links that open in a new tab. No Open buttons, no Follow lens.
