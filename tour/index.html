@@ -45,6 +45,8 @@
   #ctl button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
   #ctl button:disabled{opacity:.45;cursor:default}
   #play[aria-pressed="true"]{background:#fff4cf;border-color:var(--gold)}
+  #voice{margin-left:auto}
+  #voice[aria-pressed="false"]{color:var(--ink-2)}
   #hint{font-size:12.5px;color:var(--ink-2);padding:0 18px 12px}
   #stage{position:relative;min-width:0;background:var(--paper)}
   #frame{border:0;width:100%;height:100%;display:block;background:#fff}
@@ -79,7 +81,7 @@
         <ul><li>Plan a lesson and open its TIG</li><li>Released STAAR items</li><li>Elementary roots and Grade 7 lessons</li><li>Look-fors, probing questions, sentence stems</li></ul>
       </button>
     </div>
-    <p class="startnote">About 5 minutes per track. Press <b>Play</b> to watch it run, or use <b>Next</b> and <b>Back</b>; you can click inside the tool at any time. Teacher and TIG links open the curriculum in a new tab and need a district Google sign-in.</p>
+    <p class="startnote">About 5 minutes per track. Turn on your sound: a voice reads each step. Press <b>Play</b> to watch it run, or use <b>Next</b> and <b>Back</b>; you can click inside the tool at any time. Teacher and TIG links open the curriculum in a new tab and need a district Google sign-in.</p>
   </div>
 </section>
 
@@ -99,6 +101,7 @@
     <div id="ctl">
       <button id="back">Back</button>
       <button id="play" aria-pressed="false">▶ Play</button>
+      <button id="voice" aria-pressed="true" title="Turn the spoken narration on or off">🔊 Voice on</button>
       <button id="next" class="pri">Next</button>
     </div>
     <div id="hint">Click inside the tool to explore; Play pauses while you do. Arrow keys also move between steps.</div>
@@ -273,11 +276,27 @@ async function show(n){
   $('card').scrollTop=0;
   try{ H.hideBox(); await H.course(T().g); await s.go(); }catch(e){ console.warn('step',i,e); }
   if(my!==token) return;
+  (window.__log=window.__log||[]).push({step:i,t:performance.now()});
+  speak();
   if(playing) schedule();
 }
-function dur(s){ const words=(s.say+' '+(s.notice||[]).join(' ')).split(/\s+/).length; return Math.max(9000,Math.min(22000,words/2.4*1000)); }
+/* ---------- voice ---------- */
+const AUD=new Audio(); AUD.preload='auto';
+let voice=true, DUR={};
+try{ if(localStorage.getItem('tourVoice')==='off') voice=false; }catch(e){}
+fetch('audio/durations.json').then(r=>r.json()).then(d=>DUR=d).catch(()=>{});
+const clip=n=>`audio/${track}_${String(n+1).padStart(2,'0')}.mp3`;
+function speak(){ AUD.pause(); if(!voice||!track) return; AUD.src=clip(i); AUD.currentTime=0; AUD.play().catch(()=>{}); }
+function setVoice(on){ voice=on; $('voice').setAttribute('aria-pressed',on); $('voice').textContent=on?'🔊 Voice on':'🔇 Voice off';
+  try{ localStorage.setItem('tourVoice',on?'on':'off'); }catch(e){}
+  if(on) speak(); else AUD.pause(); if(playing) schedule(); }
+function dur(s){ /* with voice: the length of the step's narration plus a short pause; without: reading time */
+  if(voice&&AUD.ended) return 1400;
+  if(voice){ const left=AUD.src&&isFinite(AUD.duration)&&AUD.duration>0?AUD.duration-AUD.currentTime:((DUR[track]||[])[i]||0); if(left>0) return left*1000+1400; }
+  const words=(s.say+' '+(s.notice||[]).join(' ')).split(/\s+/).length; return Math.max(9000,Math.min(22000,words/2.4*1000)); }
 function schedule(){ clearTimeout(timer); const S=T().steps; timer=setTimeout(()=>{ if(i<S.length-1) show(i+1); else setPlay(false); },dur(S[i])); }
-function setPlay(on){ playing=on; $('play').setAttribute('aria-pressed',on); $('play').textContent=on?'❚❚ Pause':'▶ Play'; clearTimeout(timer); if(on) schedule(); }
+function setPlay(on){ playing=on; $('play').setAttribute('aria-pressed',on); $('play').textContent=on?'❚❚ Pause':'▶ Play'; clearTimeout(timer);
+  if(on){ if(voice&&AUD.paused&&AUD.src&&AUD.currentTime>0&&!AUD.ended) AUD.play().catch(()=>{}); schedule(); } else AUD.pause(); }
 async function start(t,autoplay){
   track=t; $('start').hidden=true; $('start').style.display='none'; $('tour').classList.add('on'); $('trackname').textContent=NAME[t];
   history.replaceState(null,'','#'+t+(autoplay?'/play':''));
@@ -287,7 +306,9 @@ document.querySelectorAll('.track').forEach(b=>b.addEventListener('click',()=>st
 $('next').addEventListener('click',()=>{ if(i<T().steps.length-1) show(i+1); else { setPlay(false); location.hash=''; location.reload(); } });
 $('back').addEventListener('click',()=>show(i-1));
 $('play').addEventListener('click',()=>setPlay(!playing));
-$('home').addEventListener('click',()=>{ location.hash=''; location.reload(); });
+$('voice').addEventListener('click',()=>setVoice(!voice));
+setVoice(voice);
+$('home').addEventListener('click',()=>{ AUD.pause(); location.hash=''; location.reload(); });
 document.addEventListener('keydown',e=>{ if(!track) return; if(e.key==='ArrowRight') $('next').click(); if(e.key==='ArrowLeft'&&i>0) show(i-1); if(e.key===' '&&e.target===document.body){ e.preventDefault(); setPlay(!playing); } });
 { const m=location.hash.match(/^#(eureka|carnegie)(\/play)?/); if(m) start(m[1],!!m[2]); }
 </script>
