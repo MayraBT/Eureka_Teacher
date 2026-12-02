@@ -32,3 +32,7 @@ Item cards: `python3 build/item_taught.py index.html` (after `perf_focus.py`, be
 Teacher tools link only to teacher tools (bridge.py uses the Carnegie_Teacher URL); never add a link to a coordinator tool here.
 
 **Just lessons:** the teacher tool never refers to IPCs, scope and sequence, YAGs or pacing. Run `python3 build/teacher_clean.py index.html eureka` as the last step of every rebuild; it removes the leftover wording (see the script's notes).
+
+**Never a 'no lesson' note:** `python3 build/teacher_neutral.py index.html eureka` (after teacher_clean.py). When no lesson in the grade has a standard, Where it is taught shows where it is taught in other grades and related lessons instead.
+
+**Spanish sentence stems:** `python3 build/es/eureka_es.py index.html` adds the Spanish version under each student sentence stem in Teaching moves (`build/es/stems_es.json`, 1,079 stems). Eureka only.
