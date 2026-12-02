@@ -37,6 +37,8 @@ Teacher tools link only to teacher tools (bridge.py uses the Carnegie_Teacher UR
 
 **Spanish sentence stems:** `python3 build/es/eureka_es.py index.html` adds the Spanish version under each student sentence stem in Teaching moves (`build/es/stems_es.json`, 1,079 stems). Eureka only.
 
+**Spanish probing questions:** `python3 build/es/eureka_pq_es.py index.html` (after eureka_es.py) adds the Spanish version under each Assessing and Advancing question, Tiers 1–3 (`build/es/pq_es.json`, 2,883 questions, tú). Tier 3 support moves stay in English. Eureka only.
+
 **Across grades (By standard):** `python3 build/ladder.py index.html eureka` (after course_lock.py, before bridge.py) replaces Vertical alignment and the Across grades/courses table with one ladder: each grade's related standards and the lessons that teach them, with Teacher/TIG links that open in a new tab. No Open buttons, no Follow lens.
 
 ## Guided tour
