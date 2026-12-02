@@ -39,14 +39,6 @@ Teacher tools link only to teacher tools (bridge.py uses the Carnegie_Teacher UR
 
 **Across grades (By standard):** `python3 build/ladder.py index.html eureka` (after course_lock.py, before bridge.py) replaces Vertical alignment and the Across grades/courses table with one ladder: each grade's related standards and the lessons that teach them, with Teacher/TIG links that open in a new tab. No Open buttons, no Follow lens.
 
-## Guided tour (`tour/`)
+## Guided tour
 
-`tour/index.html` is a self-running walkthrough of both teacher tools (Elementary track: Eureka; Secondary track:
-Carnegie). It loads the live tools in a frame from the same site, so it only works when served from
-mayrabt.github.io (or a local server that serves Eureka_Teacher and Carnegie_Teacher side by side).
-Spoken narration: `tour/audio/<track>_NN.mp3`, one clip per step, made with Piper TTS (voice en_US-lessac-high)
-from `build/tour/narration.json`:
-
-    python3 build/tour/make_audio.py tour path/to/en_US-lessac-high.onnx
-
-If you change a step's text in the tour, change its line in narration.json and remake the audio.
+The guided tour of both teacher tools lives in its own repository, `MayraBT/Math_TEKS_Lookup_Tour` (https://mayrabt.github.io/Math_TEKS_Lookup_Tour/). `tour/index.html` here only redirects old links to it.
