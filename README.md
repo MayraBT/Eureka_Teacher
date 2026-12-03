@@ -44,3 +44,5 @@ Teacher tools link only to teacher tools (bridge.py uses the Carnegie_Teacher UR
 ## Guided tour
 
 The guided tour of both teacher tools lives in its own repository, `MayraBT/Math_TEKS_Lookup_Tour` (https://mayrabt.github.io/Math_TEKS_Lookup_Tour/). `tour/index.html` here only redirects old links to it.
+
+**CRA diagrams:** `python3 build/cra_vis.py index.html g3` (last step, on a build without an older cra-vis block) adds, under Concrete / Representational / Abstract in Teaching moves, a diagram drawn in code (SVG, no publisher content), a worked example and a printable student template. Diagram types are in `build/cra/cra_lib.js`; per-standard content in `build/cra/cra_<grade>.js` (Grade 3 so far). Fractions are always stacked.
